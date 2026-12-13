@@ -31,6 +31,16 @@ nav a{padding:10px 0}
 dialog{max-height:92dvh;overscroll-behavior:contain}dialog>div{-webkit-overflow-scrolling:touch}
 @media(max-width:740px){.cta{bottom:calc(10px + env(safe-area-inset-bottom));padding:16px}footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}dialog{width:100vw;max-width:100vw;margin:auto 0;padding:8px}dialog img{min-width:820px}dialog button{position:sticky;left:0;font-size:16px;padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+fieldset.modo{border:0;padding:0;margin:0 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:8px}fieldset.modo legend{padding:0;margin-bottom:8px;font-weight:bold}
+fieldset.modo label{margin:0;position:relative}fieldset.modo input{position:absolute;opacity:0;width:1px;height:1px;margin:0;min-height:0}
+fieldset.modo span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 10px;border:1.5px solid #eaca85;border-radius:6px;color:#eaca85;font-weight:bold;font-size:15px;line-height:1.2;cursor:pointer}
+fieldset.modo input:checked+span{background:#eaca85;color:#061834}fieldset.modo input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+textarea{width:100%;font:inherit;font-size:16px;padding:11px;margin-top:5px;background:white;color:#061834;border:0;border-radius:5px;resize:vertical}
+label em{font-style:normal;opacity:.7;font-size:14px}[hidden]{display:none!important}.hp{position:absolute;left:-9999px}
+form button{width:100%;margin-top:18px;font-size:17px}form button:disabled{opacity:.6;cursor:wait}
+.estado{min-height:1px;margin:10px 0 0;font-size:15px}.estado.error{color:#ffb4a8;font-weight:bold}.legal{font-size:13px;opacity:.75;margin:8px 0 0}
+.gracias{max-width:510px;margin:28px auto;padding:22px;border:1.5px solid #eaca85;border-radius:8px;outline:0}.gracias h3{color:#eaca85;margin:0 0 8px}.gracias p{font-size:17px;margin:0}
 </style>
 <header id=inicio><nav><img src="/img/logo.webp" width=496 height=160 fetchpriority=high alt="Mendoza Rugby Club y RE/MAX Solutions"><a href="#reunion">Reunión informativa ↓</a></nav><small>Vistalba　|　Mendoza</small><h1>El lugar para construir la vida que soñás</h1><p>Nace un barrio residencial frente a la montaña, un proyecto a minutos de la ciudad que integra naturaleza, calidad de vida y proyección de valor.</p></header>
 <div class=sky><img class=cover src="/img/cancha-1296.webp" srcset="/img/cancha-720.webp 720w, /img/cancha-1296.webp 1296w" sizes="100vw" width=1296 height=620 fetchpriority=high alt="Cancha de rugby frente a la cordillera"></div><a class=bar href="#proyecto">Conocé los 30 lotes en preventa ↓</a>
@@ -44,12 +54,43 @@ dialog{max-height:92dvh;overscroll-behavior:contain}dialog>div{-webkit-overflow-
 <section class="dark pair" id=club><div><small>Comunidad del Mendoza Rugby Club</small><h2>Círculo Fundador del barrio</h2><div class=num>30</div><small>Lotes en preventa</small><p>De los 100 lotes residenciales proyectados, solo 30 se ofrecen en esta preventa.</p></div><div><h3>01　Accedé a la preventa</h3>Conocé las condiciones comerciales y consultá tus dudas antes de decidir.<h3>02　Elegí tu lote</h3>El orden de firma determina la prioridad de elección. Cuando llegue tu turno, elegí entre los lotes disponibles.<h3>03　Sé parte desde el comienzo</h3>Sumate a las primeras familias que van a darle vida al barrio.</div></section>
 <section class=story><small>Somos Uno</small><h2>Hay lugares que elegís para vivir. Y otros a los que ya pertenecés.</h2><p>Si jugás, si jugaste, si acompañás desde afuera de la cancha o si alguna vez fuiste parte del club, esta invitación también es para vos.</p></section>
 <footer id=reunion><small>Encuentro informativo · Mendoza Rugby Club</small><h2>Nos vemos en Bermejo</h2><p>Jueves 17 de diciembre de 2026 · 20 h<br>Cantina del club · Sede Bermejo</p>Vamos a recorrer el plano, conocer los precios y conversar sobre la futura sede.
-<form><label>Nombre y apellido<input name=nombre required autocomplete=name pattern=".*\S.*" maxlength=90></label><label>WhatsApp<input name=tel type=tel required autocomplete=tel pattern="[+0-9 ]{8,22}" placeholder="261 123 4567"></label><label>¿Cuántos vienen, incluyéndote?<input name=cantidad type=number inputmode=numeric min=1 value=1 required></label><label>¿Cuál es tu correo electrónico?<input name=correo type=email autocomplete=email required></label><button>Quiero participar del encuentro</button><br>Se abrirá WhatsApp con tu mensaje listo. Envialo al MRC para confirmar tu asistencia. La confirmación no reserva un lote ni da prioridad de elección.</form>
-<a href="https://wa.me/5492612764810">WhatsApp oficial · 261 276 4810</a><br><br><img src="/img/logo.webp" width=496 height=160 loading=lazy decoding=async alt="MRC y RE/MAX Solutions"><br><a href="#inicio">Volver arriba ↑</a></footer><a class=cta href="#reunion">Quiero participar del encuentro ↓</a>
+<form id=registro novalidate>
+<fieldset class=modo><legend>¿Qué querés hacer?</legend>
+<label><input type=radio name=tipo value=asistencia checked><span>Confirmo asistencia</span></label>
+<label><input type=radio name=tipo value=informacion><span>Quiero más información</span></label>
+</fieldset>
+<label>Nombre y apellido<input name=nombre required autocomplete=name minlength=2 maxlength=90></label>
+<label>WhatsApp<input name=whatsapp type=tel inputmode=tel required autocomplete=tel pattern="[+0-9 ()\-]{8,25}" placeholder="261 123 4567"></label>
+<label>Correo electrónico<input name=email type=email inputmode=email autocomplete=email required maxlength=120></label>
+<label data-solo=asistencia>¿Cuántos vienen, incluyéndote?<input name=cantidad type=number inputmode=numeric min=1 max=30 value=1 required></label>
+<label data-solo=informacion hidden>¿Qué te interesa saber? <em>(opcional)</em><textarea name=consulta rows=3 maxlength=1000 placeholder="Precios, financiación, plano, plazos…" disabled></textarea></label>
+<label class=hp aria-hidden=true>Sitio web<input name=sitio_web tabindex=-1 autocomplete=off></label>
+<button type=submit>Confirmar mi asistencia</button>
+<p class=estado role=status aria-live=polite></p>
+<p class=legal data-solo=asistencia>La confirmación no reserva un lote ni da prioridad de elección.</p>
+<p class=legal>Usamos tus datos solo para contactarte por este encuentro y la preventa de Vistalba.</p>
+</form>
+<div class=gracias hidden tabindex=-1><h3></h3><p></p></div>
+<img src="/img/logo.webp" width=496 height=160 loading=lazy decoding=async alt="MRC y RE/MAX Solutions"><br><a href="#inicio">Volver arriba ↑</a></footer><a class=cta href="#reunion">Quiero participar del encuentro ↓</a>
 <script>
-const form=document.querySelector('form')
-form.onsubmit=e=>{e.preventDefault()
-const v=Object.fromEntries(new FormData(form))
-location.href='https://wa.me/5492612764810?text='+encodeURIComponent('¡Hola, MRC! Soy '+v.nombre+'. Confirmo asistencia al encuentro de Vistalba del 17/12 en Bermejo.\nAsistentes en total: '+v.cantidad+'\nWhatsApp: '+v.tel+(v.correo?'\nCorreo electrónico: '+v.correo:''))}
+const form=document.getElementById('registro'),btn=form.querySelector('button[type=submit]'),estado=form.querySelector('.estado'),gracias=document.querySelector('.gracias')
+const ENDPOINT='https://seguru.app.n8n.cloud/webhook/vistalba-mrc-formulario'
+const textos={asistencia:'Confirmar mi asistencia',informacion:'Quiero que me contacten'}
+function modo(){const t=form.tipo.value
+form.querySelectorAll('[data-solo]').forEach(el=>{const on=el.dataset.solo===t;el.hidden=!on;el.querySelectorAll('input,textarea').forEach(i=>i.disabled=!on)})
+btn.textContent=textos[t];estado.textContent=''}
+form.querySelectorAll('[name=tipo]').forEach(r=>r.onchange=modo);modo()
+form.onsubmit=async e=>{e.preventDefault();estado.textContent='';estado.className='estado'
+if(!form.checkValidity()){const mal=form.querySelector(':invalid');estado.textContent='Revisá: '+(mal.closest('label')?.firstChild.textContent.trim()||'los datos')+'.';estado.className='estado error';mal.focus();return}
+const datos=new URLSearchParams(new FormData(form));datos.set('pagina',location.href.slice(0,200))
+btn.disabled=true;btn.textContent='Enviando…'
+try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000)
+const r=await fetch(ENDPOINT,{method:'POST',body:datos,signal:ctl.signal});clearTimeout(t)
+if(!r.ok)throw new Error(r.status)
+const asis=form.tipo.value==='asistencia',nombre=(form.nombre.value.trim().split(' ')[0]||'')
+gracias.querySelector('h3').textContent=asis?'¡Listo, '+nombre+'! Te esperamos.':'¡Gracias, '+nombre+'!'
+gracias.querySelector('p').textContent=asis?'Jueves 17 de diciembre · 20 h · Cantina del club, Sede Bermejo.':'Recibimos tu consulta. Te vamos a contactar a la brevedad.'
+form.hidden=true;gracias.hidden=false;gracias.focus()}
+catch(err){estado.textContent='No pudimos enviar tus datos. Revisá tu conexión y probá de nuevo en unos minutos.';estado.className='estado error';btn.disabled=false;btn.textContent=textos[form.tipo.value]}}
 new IntersectionObserver(([entry])=>document.querySelector('.cta').hidden=entry.isIntersecting).observe(document.querySelector('footer'))
 </script><dialog><button onclick="this.parentNode.close()">Cerrar ×</button><div style="overflow:auto"><img alt="Plano ampliado"></div></dialog><script>const d=document.querySelector('dialog');document.querySelectorAll('section button').forEach(b=>b.onclick=()=>{d.querySelector('img').src=b.firstChild.src;d.showModal();d.lastChild.scrollLeft=0})</script></html>
