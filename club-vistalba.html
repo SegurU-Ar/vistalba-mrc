@@ -14,9 +14,32 @@
 <section class="dark grid"><div><div class=tag>Para comparar valores</div><h2>Hoy los lotes de la zona ya valen...</h2><div class=money>USD 140 / m²</div><p>Valor de referencia por metro cuadrado en otros loteos consolidados de Vistalba.</p></div><div class=box><div class=tag>Preventa del barrio</div><h3>¿Cuánto va a costar un lote acá?</h3><p>El valor de USD 140 por m² corresponde a otros barrios. En el encuentro vamos a presentar el precio de preventa de este proyecto, las superficies y las condiciones para participar.</p></div></section>
 <section class=grid><div><div class=tag>Antes de venir</div><h2>Preguntas <em>frecuentes</em></h2></div><div><details open><summary>¿A quiénes está dirigido el encuentro?</summary><p>A socios, exsocios, deportistas, familias, profes, amigos y allegados del Club Vistalba. Si alguna vez compartiste la vida del club, te esperamos.</p></details><details><summary>¿Anotarme me reserva un lote?</summary><p>Al anotarte pedís que te avisemos la fecha. No asumís ningún compromiso de compra ni obtenés prioridad para elegir un lote.</p></details><details><summary>¿Los 30 lotes son solo para el Club Vistalba?</summary><p>Es un único cupo para ambas comunidades. En el encuentro explicaremos cómo registrar tu interés y cómo se organiza la elección de lotes.</p></details><details><summary>¿El barrio incluye la cuota del club?</summary><p>La presentación del barrio no anuncia una cuota incluida. La presentación será una oportunidad para consultar las condiciones de acceso a las instalaciones.</p></details></div></section>
 <section id=encuentro class="dark grid"><div><div class=tag>Encuentro de la comunidad</div><h2>Nos vemos en el <em>Club Vistalba.</em></h2><p>Vamos a recorrer el plano juntos, conversar con el equipo del proyecto y responder tus preguntas.</p><h3>Fecha a confirmar</h3><p>Club Vistalba · Guardia Vieja 1428<br>Vistalba, Luján de Cuyo</p><p>Dejanos tus datos para que podamos avisarte apenas tengamos el día y el horario.</p></div>
-<form class=box><label>Nombre y apellido<input autocomplete=name required pattern=".*\S.*"></label><label>WhatsApp<input type=tel autocomplete=tel required pattern="[+]?(?:[ .]?[0-9]){8,15}" placeholder="261 000 0000"></label><label>¿Cuál es tu correo electrónico?<input type=email autocomplete=email required pattern=".+@.+\..+"></label><button>Quiero recibir la invitación</button><div class=caption role=status>Se abrirá WhatsApp con tu solicitud. Para completarla, enviá el mensaje al número oficial del MRC.</div></form></section>
+<form class=box id=registro method=post>
+<input type=hidden name=tipo value=informacion><input type=hidden name=consulta value="Club Vistalba — Quiero recibir la invitación al encuentro del barrio cuando se confirme la fecha.">
+<label>Nombre y apellido<input name=nombre pattern=".*\S.*" required autocomplete=name minlength=2 maxlength=90></label>
+<label>WhatsApp<input name=whatsapp type=tel inputmode=tel required autocomplete=tel pattern="[+0-9 \(\)\-]{8,25}" placeholder="261 123 4567"></label>
+<label>Correo electrónico<input name=email type=email inputmode=email autocomplete=email required maxlength=120 pattern=".+@.+\..+"></label>
+
+<label hidden style="display:none" aria-hidden=true>Sitio web<input name=sitio_web tabindex=-1 autocomplete=off></label>
+<button type=submit>Quiero recibir la invitación</button><div role=status aria-live=polite></div><div class=caption>Usamos tus datos solo para contactarte por este encuentro y la preventa de Vistalba.</div></form><div class="box gracias" tabindex=-1 hidden><h3>¡Gracias!</h3><p>Recibimos tu solicitud. Te avisaremos cuando se confirme la fecha del encuentro en el Club Vistalba.</p></div></section>
 <footer><strong>Viví rodeado de lo que amás.</strong><span>Portada ilustrativa · Proyecto sujeto a cambios</span></footer>
 <dialog><button onclick="this.parentNode.close()">Cerrar ×</button><div><img alt="Plano ampliado"></div></dialog>
 <script>
-let d=document.querySelector('dialog');document.querySelectorAll('.view').forEach(i=>{i.onclick=()=>{d.querySelector('img').src=i.src;d.showModal();d.querySelector('div').scrollLeft=0};i.onkeydown=e=>{if(e.key==='Enter')i.click()}});document.querySelector('form').onsubmit=e=>{e.preventDefault();const [n,w,m]=Array.from(e.target.querySelectorAll('input'),i=>i.value.trim());location.href='https://wa.me/5492612764810?text='+encodeURIComponent('¡Hola! Soy '+n+'. Quiero recibir la invitación al encuentro de la comunidad del Club Vistalba sobre el barrio cuando se confirme la fecha. Mi WhatsApp es '+w+' y mi correo es '+m+'. Gracias.')}
+let d=document.querySelector('dialog');document.querySelectorAll('.view').forEach(i=>{i.onclick=()=>{d.querySelector('img').src=i.src;d.showModal();d.querySelector('div').scrollLeft=0};i.onkeydown=e=>{if(e.key==='Enter')i.click()}});
+const ENDPOINT='https://seguru.app.n8n.cloud/webhook/vistalba-mrc-formulario'
+const form=document.getElementById('registro'),btn=form.querySelector('button'),estado=form.querySelector('[role=status]'),gracias=document.querySelector('.gracias')
+form.onsubmit=async e=>{
+e.preventDefault()
+if(btn.disabled||!form.reportValidity())return
+const datos=new URLSearchParams(new FormData(form))
+datos.set('pagina',location.href.slice(0,200))
+btn.disabled=true;btn.textContent='Enviando…';estado.textContent=''
+const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000)
+try{
+const r=await fetch(ENDPOINT,{method:'POST',body:datos,signal:ctl.signal})
+if(!r.ok)throw new Error(r.status)
+form.hidden=true;gracias.hidden=false;gracias.focus()
+}catch(err){estado.textContent='No pudimos confirmar el envío. Revisá tu conexión y volvé a intentarlo en unos minutos.';btn.disabled=false;btn.textContent='Quiero recibir la invitación'}
+finally{clearTimeout(t)}
+}
 </script></html>
